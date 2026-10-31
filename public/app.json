@@ -1,0 +1,16 @@
+{
+  "name": "seasons",
+  "healthchecks": {
+    "web": [
+      {
+        "type": "startup",
+        "name": "homepage",
+        "description": "Serves the homepage before traffic switches to the new container",
+        "path": "/",
+        "attempts": 5,
+        "wait": 3,
+        "timeout": 10
+      }
+    ]
+  }
+}
