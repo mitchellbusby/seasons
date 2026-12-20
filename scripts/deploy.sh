@@ -14,8 +14,8 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
-git init -q -b deploy "$tmp"
-cd "$tmp"
+git init -q -b deploy "$tmp/site"
+cd "$tmp/site"
 git fetch -q "$remote" "$branch"
 git reset -q --soft FETCH_HEAD
 
@@ -26,4 +26,7 @@ find . -name .DS_Store -delete
 
 git add -A
 git commit -q --allow-empty -m "Deploy"
-git push "$remote" "HEAD:refs/heads/$branch"
+git push "$remote" "HEAD:refs/heads/$branch" 2>&1 | tee "$tmp/push.log"
+
+# Dokku accepts a push to the wrong branch without deploying it.
+grep -q "Application deployed" "$tmp/push.log" || { echo "Pushed, but Dokku didn't deploy it." >&2; exit 1; }
