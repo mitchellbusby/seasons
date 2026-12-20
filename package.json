@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "deploy": "dokku-pages deploy --minimal -g dokku@dokku.mitchs.website:seasons -d dist",
+    "deploy": "./scripts/deploy.sh",
     "go": "yarn build && yarn deploy"
   },
   "dependencies": {
